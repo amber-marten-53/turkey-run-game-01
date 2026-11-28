@@ -1,6 +1,6 @@
 [
-  { "name": "1-title.jpg", "query": "?shot=start&seed=1" },
-  { "name": "2-chase.jpg", "query": "?shot=chase&seed=1" },
-  { "name": "3-powerup.jpg", "query": "?shot=power&seed=1" },
-  { "name": "4-escape.jpg", "query": "?shot=escape&seed=1" }
+  { "name": "1-title.png", "query": "?shot=start&seed=1" },
+  { "name": "2-chase.png", "query": "?shot=chase&seed=1" },
+  { "name": "3-powerup.png", "query": "?shot=power&seed=1" },
+  { "name": "4-escape.png", "query": "?shot=escape&seed=1" }
 ]

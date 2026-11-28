@@ -1,4 +1,5 @@
 import { changeLane, chooseLane, createWorld, dashNow, startRun, updateWorld } from './world.js';
+import { cueForMessage, playCue, wakeAudio } from './audio.js';
 import { paintGame } from './paint.js';
 
 const canvas = document.querySelector('#game');
@@ -21,6 +22,7 @@ function fitCanvas() {
 }
 
 function beginAgain() {
+  wakeAudio();
   world = startRun(world);
   lastAnnouncement = '';
 }
@@ -33,6 +35,7 @@ function announce(text) {
   if (text && text !== lastAnnouncement) {
     live.textContent = text;
     lastAnnouncement = text;
+    if (!previewMode) playCue(cueForMessage(text, world.mode));
   }
 }
 
@@ -66,7 +69,7 @@ function frame(now) {
     updateWorld(world, seconds);
   }
   previous = now;
-  if (world.message !== lastAnnouncement && world.mode === 'running') announce(world.message);
+  if (world.message !== lastAnnouncement && (world.mode === 'running' || world.mode === 'finished')) announce(world.message);
   const renderTime = previewMode ? 6.25 : now / 1000;
   paintGame(context, world, renderTime);
   window.requestAnimationFrame(frame);

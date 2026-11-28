@@ -8,20 +8,26 @@ A hand-drawn, offline Thanksgiving escape arcade game. Move between three farmya
 
 ## Play
 
-Open [`game/index.html`](game/index.html) in a desktop browser, or serve the game locally:
+Open the game over the loopback server (local ES modules are restricted by some browsers when loaded directly from `file://`):
 
 ```sh
 node serve.ts
 ```
 
-Then visit <http://127.0.0.1:8080>.
+Then visit <http://127.0.0.1:8080>. The server binds only to loopback.
 
 - **↑ / ↓** or **W / S** — change lanes
 - **Shift** or **Space** — wing dash
 - **Click a lane** — move there
 - **Enter** — start or run again
 
-All game code and art are local; the game makes no network requests. The optional `?shot=start`, `?shot=chase`, `?shot=power`, and `?shot=escape` URLs are deterministic render previews used for the four in-game screenshots.
+All game code and art are local. The optional `?shot=start`, `?shot=chase`, `?shot=power`, and `?shot=escape` URLs are deterministic render previews used to capture the four individual browser screenshots. The separate contact sheet is a convenience preview; the files in `screenshots/` remain uncomposited browser captures.
+
+## Screenshots
+
+![Contact sheet of the four individual game screenshots](docs/contact-sheet.jpg)
+
+Individual PNG captures, in cover order, are in [`screenshots/`](screenshots/).
 
 ## Build the dossier
 
